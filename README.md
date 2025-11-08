@@ -111,6 +111,7 @@
 - Caress mit Ableger into CBL
 - Spotturn in CBL für RRH
 - Shoulder Presentation
+- Peitsche
 
 ## Langsamer Walzer
 
@@ -122,6 +123,7 @@
 - Linksdrehung
 - Wischer aus Promenade mit Chasse
 - Flugschritt
+- Murphysolo aus dem Flugschritt
 
 ## Tango
 
@@ -181,8 +183,11 @@
 - Platzwechsel
 - Platzwechsel mit Damensolo
 - Arm Toss mit Linksdrehung
+- Slide
 
 ## Samba
 
 - Wischer
 - Damensolo
+- Promenade
+- Rolling off the arms
