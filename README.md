@@ -45,6 +45,9 @@
 - Cross Dips
 - Armbreaker mit Schal
 - Armbreaker mit Damen- & Herrentaucher
+- Sputnik
+- Sputnik mit ganzer Linksdrehung
+- Sputnik mit ganzer Linksdrehung & Armbreaker
 
 ## Cha Cha Cha
 
@@ -69,6 +72,7 @@
 - Hockeystick
 - 3 CCC nach Hockeystick
 - Box
+- Eingangsvariante (mit Hip Twist) in die Doppelten Cuban Breaks
 
 ## Rumba
 
@@ -94,6 +98,7 @@
 - AIDA
 - Spirale into AIDA
 - Zick Zack into AIDA
+- Rechtskreisel
 
 ## Salsa
 
@@ -136,6 +141,8 @@
 - Flugschritt aus Valentino
 - Flugschritt aus 5er Schritt
 - Promenadenrechtsdrehung
+- Scheren
+- Scheren aus Flugschritt
 
 ## Wiener Walzer
 
@@ -168,6 +175,7 @@
 - Um ihn herum
 - Damensolo
 - Flugschritt
+- V6
 
 ## Bachata
 
