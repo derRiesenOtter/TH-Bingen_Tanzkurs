@@ -117,6 +117,8 @@
 - Spotturn in CBL für RRH
 - Shoulder Presentation
 - Peitsche
+- Copa
+- Peitsche mit Leader‘s Turn und Spin
 
 ## Langsamer Walzer
 
@@ -143,6 +145,7 @@
 - Promenadenrechtsdrehung
 - Scheren
 - Scheren aus Flugschritt
+- Außenseitliche Promenade zum Brush Tap
 
 ## Wiener Walzer
 
@@ -192,6 +195,9 @@
 - Platzwechsel mit Damensolo
 - Arm Toss mit Linksdrehung
 - Slide
+- 360°
+- Check
+- Hand toss into hammerlock
 
 ## Samba
 
