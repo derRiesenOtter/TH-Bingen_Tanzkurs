@@ -14,6 +14,7 @@
   - [Quickstep](#quickstep)
   - [Bachata](#bachata)
   - [Samba](#samba)
+  - [West Coast Swing](#west-coast-swing)
   <!--toc:end-->
 
 ## Discofox
@@ -48,6 +49,8 @@
 - Sputnik
 - Sputnik mit ganzer Linksdrehung
 - Sputnik mit ganzer Linksdrehung & Armbreaker
+- Barrel Roll
+- Körbchen into Brezel Lean
 
 ## Cha Cha Cha
 
@@ -73,6 +76,8 @@
 - 3 CCC nach Hockeystick
 - Box
 - Eingangsvariante (mit Hip Twist) in die Doppelten Cuban Breaks
+- Falsches Türkisches Handtuch
+- Swivel Karussell
 
 ## Rumba
 
@@ -99,6 +104,8 @@
 - Spirale into AIDA
 - Zick Zack into AIDA
 - Rechtskreisel
+- Spieluhr
+- Krokodil
 
 ## Salsa
 
@@ -119,6 +126,8 @@
 - Peitsche
 - Copa
 - Peitsche mit Leader‘s Turn und Spin
+- Around the World
+- Krokodil
 
 ## Langsamer Walzer
 
@@ -131,6 +140,10 @@
 - Wischer aus Promenade mit Chasse
 - Flugschritt
 - Murphysolo aus dem Flugschritt
+- Rundflug
+- Turning Lock
+- Turning Lock zur Promenade
+- Seitenwechsel mit Murphysolo
 
 ## Tango
 
@@ -146,6 +159,7 @@
 - Scheren
 - Scheren aus Flugschritt
 - Außenseitliche Promenade zum Brush Tap
+- Rudolpho
 
 ## Wiener Walzer
 
@@ -158,6 +172,7 @@
 - 6er Schritt
 - Lean on me
 - Offener Walzer
+- Platzwechsel Variationen (Follower dreht, beide drehen, Follower unterm Arm)
 
 ## Jive
 
@@ -169,6 +184,7 @@
 - Schulterfasser
 - Peitsche
 - Promenade Walks
+- Shoulder Spin
 
 ## Quickstep
 
@@ -179,6 +195,7 @@
 - Damensolo
 - Flugschritt
 - V6
+- Step Hop Slide
 
 ## Bachata
 
@@ -198,6 +215,10 @@
 - 360°
 - Check
 - Hand toss into hammerlock
+- Elbow Flick
+- Hip Roll mit Pendeln und Sidewave
+- Schal mit Arm Flick
+- Platzwechsel mit Schal
 
 ## Samba
 
@@ -205,3 +226,10 @@
 - Damensolo
 - Promenade
 - Rolling off the arms
+- Bota Fogos
+- Kicks
+
+## West Coast Swing
+
+- Sugar Push
+- Sugar Tuck
