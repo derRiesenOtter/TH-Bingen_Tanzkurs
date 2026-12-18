@@ -144,6 +144,7 @@
 - Turning Lock
 - Turning Lock zur Promenade
 - Seitenwechsel mit Murphysolo
+- Schattenrechtsdrehung
 
 ## Tango
 
@@ -160,6 +161,7 @@
 - Scheren aus Flugschritt
 - Außenseitliche Promenade zum Brush Tap
 - Rudolpho
+- Valentino mit rw Ochos und Scherenende
 
 ## Wiener Walzer
 
