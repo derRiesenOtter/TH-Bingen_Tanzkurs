@@ -43,15 +43,21 @@
       var name = dance[0], slug = dance[1], figures = dance[2];
       var chipsHtml = [];
       figures.forEach(function (f, fi) {
-        var figName = f[0], vid = f[1];
+        var figName = f[0], vid = f[1], ext = f[2];
         totalFigures++;
         var href, cls, ico, label;
         if (vid) {
           totalVideos++;
           href = YT_WATCH + encodeURIComponent(vid);
-          cls = "fig-video";
-          ico = "▶";
-          label = "Video ansehen";
+          if (ext) {
+            cls = "fig-ext";
+            ico = "🎬";
+            label = "Externes Video (nicht vom Kanal)";
+          } else {
+            cls = "fig-video";
+            ico = "▶";
+            label = "Video ansehen";
+          }
         } else {
           href = YT_SEARCH + encodeURIComponent(searchTerm(name, figName));
           cls = "fig-search";
@@ -84,7 +90,7 @@
     });
 
     statsEl.textContent = DANCES.length + " Tänze · " + totalFigures + " Figuren · " +
-      totalVideos + " mit Kanalvideo";
+      totalVideos + " mit Video";
   }
 
   // ---- Search / filter ----

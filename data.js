@@ -1,13 +1,221 @@
 // Tanzkurs – Tanz- und Figurendaten
 //
-// Quelle der Figuren: README.md (Tanzkurs)
+// Quelle der Figuren: README.md (Tanzkurs) – 12 Tänze, 183 Figuren
 // Primärquelle der Videos: https://www.youtube.com/user/tanzuwe/playlists
 //   (Kanal "Tanzschule Künkler")
 //
-// Figur-Objekt:
-//   n : Name der Figur (deutsch, wie im README)
-//   v : YouTube-Video-ID oder null
-// Hat eine Figur keine Video-ID, wird auf die Playlist des Tanzes
-// (oder – ohne Playlist – auf eine YouTube-Suche verwiesen).
+// Jeder Tanz: [Name, Anker-Slug, Figuren[]]
+// Jede Figur: [Name, YouTube-Video-ID oder null, ext]
+//   ext = true         -> Video stammt von einem anderen Kanal (nicht tanzuwe)
+//   ext = null/fehlend -> Video vom tanzuwe-Kanal
+//   Video-ID = null    -> Link zur YouTube-Suche nach der Figur
 
 const DANCES = [
+  ["Discofox", "discofox", [
+    ["Grundschritt", "n8QDNY3Yz3Y"],
+    ["Trennung", "ixYu8lVu4tk"],
+    ["Damensolo", "5BxaHtOzKbs"],
+    ["Herrensolo", "QD66jTNADME"],
+    ["Herrensolo nach halbem Damensolo", "QD66jTNADME"],
+    ["Rechtsdrehung", "yNp1z7jSyKc"],
+    ["Windmühle / Schmetterling", "3yvAOgNgY-E"],
+    ["Alle Soli in der Windmühle getanzt", "3yvAOgNgY-E"],
+    ["Bauchstreichler", null],
+    ["He Goes She Goes", "t-76bR5Du2Q"],
+    ["Rolling of the Arms", "7QP3CiNi9Is"],
+    ["Schiebetür", "ltEZjxFhkV8"],
+    ["Tunnel", "XkK1dONNTjI"],
+    ["Körbchenkarussell", "_fMuMTHn4aI"],
+    ["Brezel", "ie17qrQuIAc"],
+    ["Brezel ins Körbchen", "ie17qrQuIAc"],
+    ["Schulterfasser", "Ucz8xsVMnSw"],
+    ["Stop and Go", null],
+    ["Hustle Schritt", null],
+    ["Schal mit Fensterchen", "_Dvn0CagZGg"],
+    ["Lean on me", null],
+    ["Lean & Turn", null],
+    ["Wickelpose", null],
+    ["Fallfigur", null],
+    ["Cross Dips", null],
+    ["Armbreaker mit Schal", "2qcEL9KtFLw"],
+    ["Armbreaker mit Damen- & Herrentaucher", "wYC3k10TYpo"],
+    ["Sputnik", "CHDH0wQPNck"],
+    ["Sputnik mit ganzer Linksdrehung", "9suDTa9KO-0"],
+    ["Sputnik mit ganzer Linksdrehung & Armbreaker", "s7piPzXq2rY"],
+    ["Barrel Roll", null],
+    ["Körbchen into Brezel Lean", "ie17qrQuIAc"]
+  ]],
+  ["Cha Cha Cha", "cha-cha-cha", [
+    ["Grundschritt", "-NJjalbBnkk"],
+    ["Damensolo", "LPM8G8vlCoE"],
+    ["Promenade", "rXS8ICU1w70"],
+    ["Hand to Hand", "750KiwjZSZw"],
+    ["Wechsel von Promenade in Hand to Hand und umgekehrt", "8zeJ2jIq-8Q"],
+    ["Spotturn aus Promenade", "dORXlRkRqJs"],
+    ["Outside Basic", "B31CXn08Z1A"],
+    ["3 CCC mit Damensolo-Ende", "wu2kRWp_Db0"],
+    ["Cross Body Lead", null],
+    ["Chase Turns", "QpdfA3yaUOk"],
+    ["Rundlauf", null],
+    ["Doppelrundlauf", null],
+    ["Shoulder to Shoulder", null],
+    ["Presentation", null],
+    ["Fan mit Alemana", "eXTVksyTG3c"],
+    ["Türkisches Handtuch", "urMGN8Jsnkg"],
+    ["Aida", "7YHyQ5DnZe0"],
+    ["Doppelte Cuban Breaks", "ojBtCOk3VxA"],
+    ["Hockeystick", "9EPUzl7hCPo"],
+    ["3 CCC nach Hockeystick", "ENEmpUsaZZw"],
+    ["Box", "jNTGYEDbqoI"],
+    ["Eingangsvariante (mit Hip Twist) in die Doppelten Cuban Breaks", "yObzc2Bz0ZY"],
+    ["Falsches Türkisches Handtuch", "hua3e9kc7DM"],
+    ["Swivel Karussell", null]
+  ]],
+  ["Rumba", "rumba", [
+    ["Grundschritt", "mKrSdV2C06c"],
+    ["Damensolo", "sShbKWJeEUU"],
+    ["Promenade", "YqOAMiJqkK8"],
+    ["Hand to Hand", "e-Vbt-jY-Gk"],
+    ["Wechsel von Promenade in Hand to Hand und umgekehrt", "e-Vbt-jY-Gk"],
+    ["Spotturn aus Promenade", "5P_lQsgfAtg"],
+    ["Outside Basic", "gtPYxfjw5mU"],
+    ["Cross Body Lead", "NP5XJoYjE2Q"],
+    ["Rundlauf", "Cwmnnw7ccKw"],
+    ["Doppelrundlauf", "-cTP4rIY-7g"],
+    ["Shoulder to Shoulder", null],
+    ["Zick Zack", null],
+    ["Presentation", null],
+    ["Fan mit Alemana", "c7kuXR8OTX8"],
+    ["Türkisches Handtuch", "jAYN1k9xCp4"],
+    ["Cross Body Lead into Fan", "EPo-sXCofS0"],
+    ["3 Opening Outs", "Eq5ZDypUYCY"],
+    ["Hockeystick", "mD5Qf2a_KYA"],
+    ["Ausgang 3 Opening Outs: Spirale into Fan", "IBGhBA8EZIE"],
+    ["AIDA", "6x1UY5mJeAM"],
+    ["Spirale into AIDA", "yECU7wwtkpk"],
+    ["Zick Zack into AIDA", "QJ_pRDxzcvA"],
+    ["Rechtskreisel", "IF1rTpkxpt4"],
+    ["Spieluhr", null],
+    ["Krokodil", "CSB4tSw6RNo"]
+  ]],
+  ["Salsa", "salsa", [
+    ["Grundschritt", null],
+    ["Damensolo", null],
+    ["Cross Body Lead", null],
+    ["Reverse Cross Body Lead", null],
+    ["Herrensolo", null],
+    ["Herrensolo mit Handwechsel", "08eAWWmZ-Co"],
+    ["Presentation", null],
+    ["Damencaress", null],
+    ["Herrencaress", null],
+    ["Stop and Go", null],
+    ["Pedro Spin", null],
+    ["Caress mit Ableger into CBL", null],
+    ["Spotturn in CBL für RRH", null],
+    ["Shoulder Presentation", null],
+    ["Peitsche", null],
+    ["Copa", null],
+    ["Peitsche mit Leader‘s Turn und Spin", null],
+    ["Around the World", null],
+    ["Krokodil", null]
+  ]],
+  ["Langsamer Walzer", "langsamer-walzer", [
+    ["Grundschritt im Carré", "XcGoXBxgpW0"],
+    ["Rechtsdrehung", "uGKoVOo-jOE"],
+    ["Außenseitlicher Wechsel", "e3ddBdcl8IE"],
+    ["Damensolo", "n4qEl0F3Waw"],
+    ["Rechtskreisel", "W4KvlVF67Wc"],
+    ["Linksdrehung", "MSSnhO4lIjQ"],
+    ["Wischer aus Promenade mit Chasse", "S_ftlrr_ZlE"],
+    ["Flugschritt", "jUAR5rHJ5VA"],
+    ["Murphysolo aus dem Flugschritt", "Ixef6REMzA0"],
+    ["Rundflug", null],
+    ["Turning Lock", "J7Y3LvcVrXI"],
+    ["Turning Lock zur Promenade", "9PmqsfyXhns"],
+    ["Seitenwechsel mit Murphysolo", "D5f4zm8yovY"],
+    ["Schattenrechtsdrehung", "clwxvT-yYHw"]
+  ]],
+  ["Tango", "tango", [
+    ["Grundschritt", "rsDhl2MlgW8"],
+    ["Valentino", "nsZY3sV1m4w"],
+    ["Promenade", "rLdcroH171U"],
+    ["5er Schritt", "Kq8GKadcAQI"],
+    ["Linksdrehung", "iVIoZhapxfs"],
+    ["Flugschritt", "3xqJsgA2Juk"],
+    ["Flugschritt aus Valentino", "kCNdFjpYPWg"],
+    ["Flugschritt aus 5er Schritt", "3xqJsgA2Juk"],
+    ["Promenadenrechtsdrehung", "HZbiallEPmM"],
+    ["Scheren", "26-03oLEJnw"],
+    ["Scheren aus Flugschritt", "bJ_3M3fPDlg"],
+    ["Außenseitliche Promenade zum Brush Tap", "jhAYb69U-qQ"],
+    ["Rudolpho", "qGkAMsejzbg"],
+    ["Valentino mit rw Ochos und Scherenende", "-2_g8mvjh4s"]
+  ]],
+  ["Wiener Walzer", "wiener-walzer", [
+    ["Pendelschritt seitwärts", "RXNZLycQQg0"],
+    ["Damensolo", "b0lpL3LnXfg"],
+    ["Flirt", null],
+    ["halbe Damenlinksdrehung als Ausgang vom Flirt", null],
+    ["Bauchstreichler", null],
+    ["Flirt mit Chassé", null],
+    ["6er Schritt", null],
+    ["Lean on me", null],
+    ["Offener Walzer", "eQMmkZSNrq8"],
+    ["Platzwechsel Variationen (Follower dreht, beide drehen, Follower unterm Arm)", "trLm1U8JlVo"]
+  ]],
+  ["Jive", "jive", [
+    ["Grundschritt (offen & geschlossen)", "rXzYxzSMH3g"],
+    ["Flirt", "ePpWGq3DEVs"],
+    ["Platzwechsel", "_PqZGqr9Yq4"],
+    ["Stop and Go", "0_UKVl_xS0M"],
+    ["American Spin", "12Nvfl9DlHI"],
+    ["Schulterfasser", "PZOhiQliwJ8"],
+    ["Peitsche", "SNj8nO5I1gs"],
+    ["Promenade Walks", null],
+    ["Shoulder Spin", null]
+  ]],
+  ["Quickstep", "quickstep", [
+    ["Grundschritt", "uo9-uUV7HnI"],
+    ["Rechtskreisel", "gL_TI9z1ENY"],
+    ["Lockstep", "6GItrwGtuZY"],
+    ["Um ihn herum", "UerVIctfpgk"],
+    ["Damensolo", "szVZLt2nixk"],
+    ["Flugschritt", "luDeJ-eVnwo"],
+    ["V6", "w8U0wWxNq1U"],
+    ["Step Hop Slide", "xvlZktNdenk"]
+  ]],
+  ["Bachata", "bachata", [
+    ["Side to Side Basic", "jF9gEK3HDkg", true],
+    ["Damen Inside Turn links", "1UdHfPVT2LU", true],
+    ["Damen Inside Turn rechts", "1UdHfPVT2LU", true],
+    ["Bauchstreichler", "fvwvdXM6loU", true],
+    ["Gemeinsame Travelling Turn", "C3MUJ3EWYWM", true],
+    ["Körbchen mit Promenadenwalk", "EaCcbIimL9E", true],
+    ["Brezel", "KfGlY3RfER8", true],
+    ["Brezel ins Körbchen", null],
+    ["Open Close", "NeU3GEWc7lY", true],
+    ["Platzwechsel", "HhazCmUzcNI", true],
+    ["Platzwechsel mit Damensolo", null],
+    ["Arm Toss mit Linksdrehung", "hUBSMDeTG_E", true],
+    ["Slide", "gOlIT1kt69Q", true],
+    ["360°", "1dNg1Ge_Ho8", true],
+    ["Check", null],
+    ["Hand toss into hammerlock", "0JLbVbQ1a2w", true],
+    ["Elbow Flick", "G1G27RwsXtA", true],
+    ["Hip Roll mit Pendeln und Sidewave", "jb_89hcoJ3w", true],
+    ["Schal mit Arm Flick", null],
+    ["Platzwechsel mit Schal", null]
+  ]],
+  ["Samba", "samba", [
+    ["Wischer", "085umYVQUOQ"],
+    ["Damensolo", "5uRzHb01Y54"],
+    ["Promenade", "qCQIAYH8d68"],
+    ["Rolling off the arms", "scNaYV_TWqA"],
+    ["Bota Fogos", "w7Z-_8Jxikg"],
+    ["Kicks", "wYhJchTUiYM"]
+  ]],
+  ["West Coast Swing", "west-coast-swing", [
+    ["Sugar Push", "KJGrzuTPj2o", true],
+    ["Sugar Tuck", "AzV0eeolJ20", true]
+  ]]
+];
