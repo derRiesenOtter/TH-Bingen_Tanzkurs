@@ -79,10 +79,10 @@
         "</section>"
       );
     });
-    content.innerHTML = html.join("");
-
-    // collect references for filtering
-    Array.prototype.forEach.call(content.querySelectorAll(".dance-card"), function (card) {
+    // Karten in einen losgelösten Container bauen (Layout übernimmt layoutMasonry)
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html.join("");
+    Array.prototype.forEach.call(tmp.querySelectorAll(".dance-card"), function (card) {
       var chips = Array.prototype.map.call(card.querySelectorAll(".fig"), function (c) {
         return { el: c, text: c.getAttribute("data-fig") + " " + c.getAttribute("data-dance") };
       });
@@ -91,12 +91,16 @@
 
     statsEl.textContent = DANCES.length + " Tänze · " + totalFigures + " Figuren · " +
       totalVideos + " mit Video";
+
+    layoutMasonry();
   }
 
-  // ---- Search / filter ----
-  function applyFilter() {
+  // ---- Masonry-Layout (JS): Spalten explizit über die volle Breite ----
+  var COL_GAP = 12, CARD_GAP = 8, MIN_COL = 250;
+
+  function layoutMasonry() {
     var q = norm(searchInput.value);
-    var anyVisible = false;
+    var visible = [];
     danceCards.forEach(function (card) {
       var cardVisible = false;
       card.chips.forEach(function (chip) {
@@ -104,23 +108,52 @@
         chip.el.classList.toggle("hidden", !match);
         if (match) cardVisible = true;
       });
-      card.el.style.display = cardVisible ? "" : "none";
-      if (cardVisible) anyVisible = true;
+      if (cardVisible) visible.push(card.el);
     });
-    var nr = document.querySelector(".no-results");
-    if (!anyVisible) {
-      if (!nr) {
-        nr = document.createElement("div");
-        nr.className = "no-results";
-        nr.textContent = "Keine Figur gefunden für „" + searchInput.value + "“.";
-        content.appendChild(nr);
-      }
-    } else if (nr) {
-      nr.remove();
+
+    content.innerHTML = "";
+
+    if (visible.length === 0) {
+      var nr = document.createElement("div");
+      nr.className = "no-results";
+      nr.textContent = "Keine Figur gefunden für „" + searchInput.value + "“.";
+      content.appendChild(nr);
+      return;
     }
+
+    var cs = getComputedStyle(content);
+    var avail = content.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var colCount = Math.max(1, Math.floor((avail + COL_GAP) / (MIN_COL + COL_GAP)));
+
+    var cols = [], heights = [];
+    for (var i = 0; i < colCount; i++) {
+      var col = document.createElement("div");
+      col.className = "masonry-col";
+      content.appendChild(col);
+      cols.push(col);
+      heights.push(0);
+    }
+
+    visible.forEach(function (cardEl) {
+      var minH = Math.min.apply(null, heights);
+      var idx = heights.indexOf(minH);
+      cols[idx].appendChild(cardEl);
+      heights[idx] += cardEl.offsetHeight + CARD_GAP;
+    });
+  }
+
+  // ---- Search / filter ----
+  function applyFilter() {
+    layoutMasonry();
   }
 
   searchInput.addEventListener("input", applyFilter);
+
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layoutMasonry, 150);
+  });
 
   // ---- Tanz-Navigation ----
   function buildNav() {
